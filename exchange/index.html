@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>АИС фондовой биржи — заявки брокера</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Б</span><div><span class="brand-name">АИС фондовой биржи</span><span class="brand-subtitle">Рабочее место брокера</span></div></div>
+      <div class="topbar-status"><span class="environment">Учебный стенд</span><span class="connection" id="connection" role="status">Подключение…</span></div>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading">
+      <div class="terminal-tab"><span class="tab-dot" aria-hidden="true"></span><h1>Заявки брокера</h1></div>
+      <p class="intro">Торговые операции / Лимитные заявки</p>
+    </div>
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading"><div class="panel-label"><span class="panel-dot" aria-hidden="true"></span><h2 id="form-title">Подача заявки</h2></div><span class="tag">Лимитная</span></div>
+        <form id="order-form" novalidate>
+          <fieldset id="order-fields" disabled>
+            <div class="field">
+              <label for="instrument_id">Инструмент</label>
+              <select name="instrument_id" id="instrument_id" required aria-describedby="instrument-meta instrument_id-error"><option value="">Загрузка инструментов…</option></select>
+              <div class="instrument-meta" id="instrument-meta">Параметры инструмента появятся после выбора.</div>
+              <p class="field-error" id="instrument_id-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="side">Сторона</label>
+              <select name="side" id="side" required aria-describedby="side-error"><option value="buy">Покупка</option><option value="sell">Продажа</option></select>
+              <p class="field-error" id="side-error" hidden></p>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="price">Цена</label>
+                <input id="price" name="price" type="text" inputmode="decimal" placeholder="100.10" required aria-describedby="price-hint price-error">
+                <p class="hint" id="price-hint">Цена за единицу, с точкой.</p>
+                <p class="field-error" id="price-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="quantity_lots">Количество лотов</label>
+                <input id="quantity_lots" name="quantity_lots" type="text" inputmode="numeric" placeholder="2" required aria-describedby="quantity-hint quantity_lots-error">
+                <p class="hint" id="quantity-hint">Целое число больше нуля.</p>
+                <p class="field-error" id="quantity_lots-error" hidden></p>
+              </div>
+            </div>
+            <button class="primary" id="submit-order" type="submit">Отправить заявку</button>
+          </fieldset>
+        </form>
+        <button type="button" class="secondary retry-instruments" id="retry-instruments" hidden>Загрузить инструменты заново</button>
+        <div id="form-message" class="notice" role="status" aria-live="polite" hidden></div>
+        <p class="footnote">Соответствие цены шагу и доступность инструмента окончательно проверяются сервером.</p>
+      </section>
+      <section class="panel orders-panel" aria-labelledby="orders-title">
+        <div class="panel-heading"><div class="panel-label"><span class="panel-dot" aria-hidden="true"></span><h2 id="orders-title">Журнал заявок <span class="count" id="order-count">—</span></h2></div><button type="button" class="secondary" id="refresh-orders">↻ Обновить</button></div>
+        <div class="list-message" id="orders-message" role="status" aria-live="polite">Загрузка заявок…</div>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table><caption class="visually-hidden">Ранее поданные заявки брокера</caption><thead><tr><th scope="col">№</th><th scope="col">Инструмент</th><th scope="col">Сторона</th><th scope="col">Цена</th><th scope="col">Лоты</th><th scope="col">Статус</th><th scope="col">Время</th></tr></thead><tbody id="orders-body"></tbody></table>
+        </div>
+        <p class="table-footer" id="list-footer">Данные загружаются из сервиса биржи.</p>
+      </section>
+    </div>
+    <footer class="footer"><span><span class="footer-indicator" aria-hidden="true"></span>АИС фондовой биржи · Вариант 23</span><span>Лабораторная работа № 3</span></footer>
+  </main>
+</body>
+</html>
